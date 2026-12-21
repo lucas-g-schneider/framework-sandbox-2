@@ -24,6 +24,7 @@ public class ListBooksTests(CatalogueDbFixture fixture) : IClassFixture<Catalogu
         var result = await new ListBooks(db).Handle(page: 3, pageSize: 10, CancellationToken.None);
 
         Assert.Equal(5, result.Items.Count);
+        Assert.Equal(3, result.TotalPages);
     }
 
     [Theory]

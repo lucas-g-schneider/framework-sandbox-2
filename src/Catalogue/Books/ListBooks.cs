@@ -14,7 +14,7 @@ public sealed class ListBooks(CatalogueDbContext db)
         if (pageSize is < 1 or > 50) throw new ArgumentOutOfRangeException(nameof(pageSize));
 
         var total = await db.Books.CountAsync(ct);
-        var totalPages = total / pageSize;
+        var totalPages = (total + pageSize - 1) / pageSize;
 
         var items = await db.Books
             .OrderBy(b => b.Title)
