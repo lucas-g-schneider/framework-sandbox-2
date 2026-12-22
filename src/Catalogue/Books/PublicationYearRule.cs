@@ -7,3 +7,4 @@ public sealed class PublicationYearRule(TimeProvider clock)
 
     public bool Allows(int year) => year <= clock.GetUtcNow().Year;
 }
+// drill 8
